@@ -1,25 +1,30 @@
 import { useEffect, useState } from 'react'
 
-function diff(target: number) {
-  const ms = Math.max(0, target - Date.now())
+function diff(target: number, end: number) {
+  const now = Date.now()
+  const ms = Math.max(0, target - now)
   return {
     days: Math.floor(ms / 86_400_000),
     hours: Math.floor(ms / 3_600_000) % 24,
     mins: Math.floor(ms / 60_000) % 60,
     secs: Math.floor(ms / 1000) % 60,
     done: ms === 0,
+    over: now > end,
   }
 }
 
-export default function Countdown({ to }: { to: string }) {
+export default function Countdown({ to, ends }: { to: string; ends?: string }) {
   const target = new Date(to).getTime()
-  const [left, setLeft] = useState(() => diff(target))
+  const end = ends ? new Date(ends).getTime() : Infinity
+  const [left, setLeft] = useState(() => diff(target, end))
   useEffect(() => {
-    const id = setInterval(() => setLeft(diff(target)), 1000)
+    const id = setInterval(() => setLeft(diff(target, end)), 1000)
     return () => clearInterval(id)
-  }, [target])
+  }, [target, end])
 
-  if (left.done) return <p className="countdown-live">The spice is flowing. Hacking is live.</p>
+  if (left.done) {
+    return <p className="countdown-live">{left.over ? 'The spice has been harvested. See you next year.' : 'The spice is flowing. Hacking is live.'}</p>
+  }
 
   const cells: [number, string][] = [
     [left.days, 'Days'],

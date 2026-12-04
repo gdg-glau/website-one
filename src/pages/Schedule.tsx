@@ -8,7 +8,7 @@ export default function Schedule() {
   const current = SCHEDULE[day]
   return (
     <>
-      <PageHero kicker="Schedule" title="The Path of the Desert" sub="15 February, mapped dune by dune. Timings may shift with the winds." />
+      <PageHero kicker="Schedule" title="The Path of the Desert" sub="36 hours over 15 and 16 February, mapped dune by dune. Timings may shift with the winds." />
       <section className="section">
         {SCHEDULE.length > 1 && (
         <div className="tabs" role="tablist" aria-label="Event day">

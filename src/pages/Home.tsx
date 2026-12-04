@@ -28,12 +28,12 @@ export default function Home() {
             <ScrambleText text={EVENT.name} delay={1300} className="ht-b" />
           </h1>
           <p className="hero-tag">
-            <span>One day.</span> <span>One desert.</span> <span className="spice-text">{EVENT.tagline}</span>
+            <span>36 hours.</span> <span>One desert.</span> <span className="spice-text">{EVENT.tagline}</span>
           </p>
           <p className="hero-meta">
             {EVENT.venue} &nbsp;·&nbsp; {EVENT.dateLabel}
           </p>
-          <Countdown to={EVENT.startsAt} />
+          <Countdown to={EVENT.startsAt} ends={EVENT.endsAt} />
           <div className="hero-ctas">
             <RegisterButton />
             <Link className="btn btn-ghost" to="/schedule">
@@ -61,7 +61,7 @@ export default function Home() {
               in <span className="spice-text">sand & fire</span>
             </h2>
             <p className="lead">
-              Every great builder has a desert to cross. On 15 February, GLA University becomes a desert planet: harsh, beautiful, and
+              Every great builder has a desert to cross. For 36 hours across 15 and 16 February, GLA University becomes a desert planet: harsh, beautiful, and
               ruled by whoever ships.
             </p>
             <p className="muted">
